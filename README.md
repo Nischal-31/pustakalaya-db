@@ -1,6 +1,6 @@
 # Pustakalaya DB
 
-[![License: MIT](https://img.shields.io/github/license/Nischal-31/pustakalaya-db)](LICENSE)
+[![Live demo](https://img.shields.io/badge/live%20demo-pustakalaya--db.vercel.app-000000?logo=vercel)](https://pustakalaya-db.vercel.app) [![License: MIT](https://img.shields.io/github/license/Nischal-31/pustakalaya-db)](LICENSE)
 
 A library management database in MySQL 8, built for the Advanced Database course at Kathmandu College of Technology. It covers CRUD, a temporal history table, indexing, triggers, stored procedures and views. This repo is its website: a showcase page and a live demo that runs real SQL.
 
