@@ -1,0 +1,29 @@
+[
+ {
+  "shape": "Workbench",
+  "theme": "cobalt",
+  "axes": "light/grotesk-sans/cool",
+  "hero": "Stage",
+  "nav": "floating pill",
+  "footer": "statement",
+  "imagery": "the product",
+  "photos": [],
+  "entry": "app/page.tsx",
+  "fingerprint": "53c4d9",
+  "sections": [
+   "hero",
+   "switcher demo",
+   "schema ledger",
+   "before-after index",
+   "run it",
+   "footer"
+  ],
+  "signature": "borrow trigger refusing a loan, run live from the hero",
+  "waived": [
+   "77"
+  ],
+  "prompt": "Pustakalaya DB library database showcase with live demo",
+  "date": "2026-12-19",
+  "mode": "build"
+ }
+]

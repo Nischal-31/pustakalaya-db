@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pustakalaya DB
 
-## Getting Started
+A library management database in MySQL 8, built for the Advanced Database course at Kathmandu College of Technology. It covers CRUD, a temporal history table, indexing, triggers, stored procedures and views. This repo is its website: a showcase page and a live demo that runs real SQL.
 
-First, run the development server:
+## How the live demo is wired
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+Browser ──▶ Vercel (Next.js page + /api/demo) ──HTTPS──▶ ngrok ──▶ laptop: same app on :4100 ──▶ MySQL (pustakalaya_demo)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- `app/api/demo/route.ts` has a fixed list of actions (borrow, return, history, EXPLAIN, CALL …). Visitors can't send raw SQL.
+- On Vercel, `DEMO_ORIGIN` is set, so the route forwards each request to the laptop with the `DEMO_KEY` header.
+- On the laptop, `MYSQL_*` and `DEMO_KEY` are set. The route runs the SQL and rejects requests without the key.
+- When the laptop is off, the site still loads, and the demo shows "offline" with a link to the report.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Database
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`db/schema.sql` builds the `pustakalaya_demo` database: tables, indexes, 5 triggers, 3 procedures, 2 views, a 5,000-row `index_demo` table, and `reset_demo()`, a `SQL SECURITY DEFINER` procedure behind the "Reset the demo data" button. The web user `pustakalaya` only has `SELECT, INSERT, UPDATE, DELETE, EXECUTE` on that database.
 
-## Learn More
+```bash
+mysql -uroot -p < db/schema.sql
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Laptop services (start on boot)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Service | What it runs |
+| --- | --- |
+| `mysql` | MySQL 8 |
+| `pustakalaya-api` | `next start -p 4100 -H 127.0.0.1` in this folder, reading `.env.local` |
+| `ngrok` | `https://patronage-roaming-imply.ngrok-free.dev` → `127.0.0.1:4100` |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Check them with `systemctl status mysql pustakalaya-api ngrok`. After changing the code, run `npm run build && sudo systemctl restart pustakalaya-api`.
 
-## Deploy on Vercel
+## Environment variables
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Where | Variables |
+| --- | --- |
+| Laptop `.env.local` | `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DATABASE`, `DEMO_KEY` |
+| Vercel | `DEMO_ORIGIN`, `DEMO_KEY` (the same key) |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Original project files
+
+`public/files/` holds the report PDF, `library_dbms.py` and the Jupyter notebook.
+
+Nischal Moktan. December 2026.
