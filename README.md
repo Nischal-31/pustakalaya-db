@@ -2,6 +2,9 @@
 
 [![Live demo](https://img.shields.io/badge/live%20demo-pustakalaya--db.vercel.app-000000?logo=vercel)](https://pustakalaya-db.vercel.app) [![License: MIT](https://img.shields.io/github/license/Nischal-31/pustakalaya-db)](LICENSE)
 
+Project: ![MySQL 8](https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white) ![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white) ![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white) ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)  
+Website: ![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white) ![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white) ![ngrok](https://img.shields.io/badge/ngrok-1F1E37?logo=ngrok&logoColor=white)
+
 A library management database in MySQL 8, built for the Advanced Database course at Kathmandu College of Technology. It covers CRUD, a temporal history table, indexing, triggers, stored procedures and views. This repo is its website: a showcase page and a live demo that runs real SQL.
 
 **Live site:** https://pustakalaya-db.vercel.app
