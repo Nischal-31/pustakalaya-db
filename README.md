@@ -47,3 +47,7 @@ Check them with `systemctl status mysql pustakalaya-api ngrok`. After changing t
 `public/files/` holds the report PDF, `library_dbms.py` and the Jupyter notebook.
 
 Nischal Moktan. December 2026.
+
+## License
+
+The code is under the [MIT License](LICENSE). The report PDF and the demo notebook in `public/files/` are not covered: they are co-written project documents, all rights reserved.
