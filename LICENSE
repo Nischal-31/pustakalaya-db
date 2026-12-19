@@ -20,8 +20,3 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
----
-
-Excluded from this license: public/files/pustakalaya-db-report.pdf and
-public/files/library_dbms_demo.ipynb. They are co-written project documents,
-copyright (c) 2026 Nischal Moktan and Nitika Sah, all rights reserved.
