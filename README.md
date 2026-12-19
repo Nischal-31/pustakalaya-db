@@ -50,4 +50,4 @@ Nischal Moktan. December 2026.
 
 ## License
 
-The code is under the [MIT License](LICENSE). The report PDF and the demo notebook in `public/files/` are not covered: they are co-written project documents, all rights reserved.
+The code and the demo notebook are under the [MIT License](LICENSE). The report PDF (`public/files/pustakalaya-db-report.pdf`) is not covered: it is a co-written project document, all rights reserved.
