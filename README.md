@@ -2,6 +2,10 @@
 
 A library management database in MySQL 8, built for the Advanced Database course at Kathmandu College of Technology. It covers CRUD, a temporal history table, indexing, triggers, stored procedures and views. This repo is its website: a showcase page and a live demo that runs real SQL.
 
+**Live site:** https://pustakalaya-db.vercel.app
+
+![The Pustakalaya DB site: the borrow_before_insert trigger refusing a loan with ERROR 1644 when no copies are left](docs/screenshot.png)
+
 ## How the live demo is wired
 
 ```
